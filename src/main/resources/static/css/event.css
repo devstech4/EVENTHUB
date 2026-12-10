@@ -1,0 +1,26 @@
+
+/* Event Cards */
+
+.event-card {
+    border-radius: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.event-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12) !important;
+}
+
+.event-card h5 {
+    color: #212529;
+}
+
+.event-card p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.event-card .badge {
+    padding: 8px 12px;
+    border-radius: 20px;
+}

@@ -439,72 +439,19 @@ Provide test credentials for the reviewer after creating dedicated demo accounts
 
 | Account | Email / Username | Password |
 |---|---|---|
-| Organization demo | `<ADD_DEMO_ORGANIZATION_EMAIL>` | `<ADD_DEMO_PASSWORD>` |
-| Platform admin (if implemented) | `<ADD_ADMIN_EMAIL>` | `<ADD_ADMIN_PASSWORD>` |
+| Organization demo | `<codecraft@gmail.com>` | `<12345678>` |
+| Organization demo | `<dev@gmail.com>` | `<12345678>` |
+| Organization demo | `<futurelearn@gmail.com>` | `<12345678>` |
+| USER demo | `<r@gmail.com>` | `<12345678>` |
+| USER demo | `<ravi@gmail.com>` | `<12345678>` |
+| USER demo | `<sunny@gmail.com>` | `<12345678>` |
 
-If the admin panel is not implemented, state `Not implemented`.
 
-## Deployment
 
-Add the deployed application URL after deployment:
 
-**Live URL:** `<ADD_DEPLOYED_APPLICATION_URL>`
 
-Before sharing the deployment:
+**Demo video:** `<https://youtu.be/VnR1aOMFh0M?si=Jo3PlZAdW0ik3Y1z>`
 
-- Configure production database credentials as environment variables.
-- Configure email and file storage settings if those features are enabled.
-- Confirm that secrets are not committed to Git.
-- Test sign-up, login, event publishing, public registration, and organization-level access control on the deployed application.
-
-## Demo Video
-
-**Demo video:** `<ADD_UNLISTED_YOUTUBE_OR_LOOM_URL>`
-
-The assignment requests a 3–5 minute walkthrough covering:
-
-1. Organization sign-up
-2. Create an event
-3. Build and preview the landing page
-4. Build the registration form
-5. Configure ticket categories
-6. Publish the event
-7. Register as a public visitor
-8. View participants and export the participant list
-
-## Evaluation Alignment
-
-The assignment evaluates the project out of 100 points, with up to 10 bonus points.
-
-| Evaluation area | Weight |
-|---|---:|
-| Core functionality – Modules 1–9 | 40 |
-| Landing page and form builder | 20 |
-| Security and data handling | 10 |
-| Code quality | 10 |
-| Database design | 10 |
-| UI/UX | 5 |
-| Documentation and Git history | 5 |
-| Bonus features | Up to +10 |
-
-The assignment emphasizes that a smaller, reliable end-to-end implementation is better than a larger application with unfinished or broken features.
-
----
-
-## Submission Notes
-
-Before submitting the repository:
-
-- [ ] Replace all placeholders in this README.
-- [ ] Confirm the technology versions against `pom.xml` and the installed JDK.
-- [ ] Update the project structure to match the real folders and packages.
-- [ ] Update the database design to match the actual entities and relationships.
-- [ ] Mark only implemented and tested features as complete.
-- [ ] Add working demo credentials.
-- [ ] Add the live deployment URL, if deployed.
-- [ ] Add the 3–5 minute demo video URL.
-- [ ] Commit `.env.example`, but never commit `.env` or real secrets.
-- [ ] Make meaningful Git commits and provide reviewer access to the repository if it is private.
 
 """
 

@@ -37,7 +37,7 @@ public class EventFormFieldController {
         this.userRepository = userRepository;
     }
 
-    // Open form builder
+    
     @GetMapping
     public String showFormBuilder(
             @PathVariable Long eventId,
@@ -66,7 +66,7 @@ public class EventFormFieldController {
         return "organization/form-builder";
     }
 
-    // Add a field
+  
     @PostMapping("/add")
     public String addField(
             @PathVariable Long eventId,
@@ -105,7 +105,7 @@ public class EventFormFieldController {
                 + eventId + "/form-builder";
     }
 
-    // Update a field
+    
     @PostMapping("/update/{fieldId}")
     public String updateField(
             @PathVariable Long eventId,
@@ -148,7 +148,7 @@ public class EventFormFieldController {
                 + eventId + "/form-builder";
     }
 
-    // Delete a field
+    
     @PostMapping("/delete/{fieldId}")
     public String deleteField(
             @PathVariable Long eventId,
@@ -176,7 +176,7 @@ public class EventFormFieldController {
                 + eventId + "/form-builder";
     }
 
-    // Find logged-in organizer
+  
     private User getCurrentOrganizer(Authentication authentication) {
 
         if (authentication == null) {

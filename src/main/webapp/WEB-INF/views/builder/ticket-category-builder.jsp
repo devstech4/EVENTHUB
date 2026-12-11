@@ -40,7 +40,7 @@
     </c:if>
 
     <div class="row g-4">
-        <!-- Event Capacity & Registration Window -->
+        
         <div class="col-lg-5">
             <div class="card shadow-sm border-0 rounded-3 mb-4">
                 <div class="card-header bg-dark text-white">
@@ -82,7 +82,7 @@
                 </div>
             </div>
 
-            <!-- Add Ticket Category -->
+          
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-primary text-white">
                     <h5 class="mb-0"><i class="bi bi-ticket-perforated me-2"></i>Add Ticket Category</h5>
@@ -117,7 +117,7 @@
             </div>
         </div>
 
-        <!-- Existing Ticket Categories -->
+        
         <div class="col-lg-7">
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-white border-bottom py-3">

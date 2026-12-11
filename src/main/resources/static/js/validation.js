@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const password = document.getElementById("password").value;
 
-        // Check full name
+		
         if (fullName.length === 0) {
 
             event.preventDefault();
@@ -23,7 +23,7 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Check password minimum length
+		
         if (password.length < 8) {
 
             event.preventDefault();
@@ -33,7 +33,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // Check password maximum length
+
+
         if (password.length > 72) {
 
             event.preventDefault();

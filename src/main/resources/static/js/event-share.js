@@ -1,7 +1,7 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    // Copy the public event URL
+    
     window.copyEventLink = function () {
 
         const shareUrl = document.getElementById("eventShareUrl");
@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const url = shareUrl.value;
 
-        // Modern clipboard API
+        
         if (navigator.clipboard && window.isSecureContext) {
 
             navigator.clipboard.writeText(url)
@@ -30,7 +30,6 @@ document.addEventListener("DOMContentLoaded", function () {
     };
 
 
-    // Fallback for browsers where Clipboard API is unavailable
     function fallbackCopy(shareUrl, message) {
 
         shareUrl.focus();
@@ -52,7 +51,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Display copy success or error message
     function showMessage(element, text) {
 
         element.textContent = text;
@@ -64,7 +62,6 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
 
-    // Generate WhatsApp sharing URL
     const whatsappButton = document.getElementById("whatsappShare");
 
     if (whatsappButton) {

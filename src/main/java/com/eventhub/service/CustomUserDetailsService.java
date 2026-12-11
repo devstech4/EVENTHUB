@@ -24,21 +24,21 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String email)
             throws UsernameNotFoundException {
 
-        // Check email
+        
         if (email == null || email.isBlank()) {
             throw new UsernameNotFoundException("Email is required");
         }
 
-        // Normalize email
+        
         String normalizedEmail =
                 email.trim().toLowerCase(Locale.ROOT);
 
-        // Find user in database
+        
         User user = userRepository.findByEmail(normalizedEmail)
                 .orElseThrow(() ->
                     new UsernameNotFoundException("User not found"));
 
-        // Return Spring Security user details
+        
         return org.springframework.security.core.userdetails.User
                 .withUsername(user.getEmail())
                 .password(user.getPassword())

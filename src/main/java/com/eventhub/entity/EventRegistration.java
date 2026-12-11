@@ -32,17 +32,17 @@ public class EventRegistration {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Event associated with this registration
+    
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "event_id", nullable = false)
     private Event event;
 
-    // User account is optional for guest registrations
+   
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "attendee_id", nullable = true)
     private User attendee;
 
-    // Guest registration details
+    
     @Column(name = "attendee_name", length = 150)
     private String attendeeName;
 
@@ -59,24 +59,24 @@ public class EventRegistration {
     @Column(name = "registration_code", unique = true, length = 40)
     private String registrationCode;
 
-    // Registration status
+   
     @Column(nullable = false, length = 30)
     private RegistrationStatus status;
 
-    // Registration date and time
+    
     @Column(nullable = false)
     private LocalDateTime registeredAt;
 
-    // Guest cancellation security token hash
+   
     @Column(name = "guest_cancellation_token_hash", length = 64)
     private String guestCancellationTokenHash;
 
-    // Guest cancellation token expiry
+    
     @Column(name = "guest_cancellation_token_expiry")
     private LocalDateTime guestCancellationTokenExpiry;
 
 
-    // Automatically set registration date and default status
+    
     @PrePersist
     public void prePersist() {
 
@@ -95,7 +95,7 @@ public class EventRegistration {
     }
 
 
-    // Getters and setters
+    
 
     public Long getId() {
         return id;

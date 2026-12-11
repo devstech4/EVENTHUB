@@ -29,13 +29,13 @@ public class UserService {
     @Transactional
     public void registerUser(RegisterRequest request) {
 
-        // Check registration request
+        
         if (request == null) {
             throw new IllegalArgumentException(
                     "Registration details are required.");
         }
 
-        // Validate full name
+        
         if (request.getFullName() == null
                 || request.getFullName().trim().isEmpty()) {
 
@@ -50,7 +50,7 @@ public class UserService {
                     "Full name cannot exceed 150 characters.");
         }
 
-        // Validate email
+        
         if (request.getEmail() == null
                 || request.getEmail().trim().isEmpty()) {
 
@@ -67,7 +67,7 @@ public class UserService {
                     "Email cannot exceed 150 characters.");
         }
 
-        // Validate password
+        
         String password = request.getPassword();
 
         if (password == null || password.length() < 8) {
@@ -80,7 +80,7 @@ public class UserService {
                     "Password cannot exceed 72 characters.");
         }
 
-        // Validate account type
+        
         if (request.getRole() == null
                 || request.getRole().trim().isEmpty()) {
 
@@ -101,31 +101,31 @@ public class UserService {
                     "Invalid account type.");
         }
 
-        // Public registration cannot create ADMIN accounts
+        
         if (role == Role.ADMIN) {
             throw new IllegalArgumentException(
                     "Invalid account type.");
         }
 
-        // Check duplicate email
+        
         if (userRepository.existsByEmail(email)) {
             throw new IllegalArgumentException(
                     "This email is already registered.");
         }
 
-        // Create user
+        
         User user = new User();
 
         user.setFullName(fullName);
         user.setEmail(email);
 
-        // Encrypt password using BCrypt
+        
         user.setPassword(passwordEncoder.encode(password));
 
         user.setRole(role);
         user.setEnabled(true);
 
-        // Save user
+        
         try {
 
             userRepository.saveAndFlush(user);

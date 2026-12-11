@@ -27,7 +27,7 @@ public class DashboardStatisticsService {
         this.registrationRepository = registrationRepository;
     }
 
-    // Get event statistics
+   
     public Map<String, Long> getEventStatistics() {
 
         Map<String, Long> statistics = new LinkedHashMap<>();
@@ -52,7 +52,7 @@ public class DashboardStatisticsService {
         return statistics;
     }
 
-    // Get registration statistics
+    
     public Map<String, Long> getRegistrationStatistics() {
 
         Map<String, Long> statistics = new LinkedHashMap<>();
@@ -76,7 +76,7 @@ public class DashboardStatisticsService {
         return statistics;
     }
 
-    // Get all dashboard statistics
+    
     public Map<String, Long> getAllStatistics() {
 
         Map<String, Long> statistics = new LinkedHashMap<>();

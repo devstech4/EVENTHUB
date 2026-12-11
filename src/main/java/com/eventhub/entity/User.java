@@ -50,7 +50,7 @@ public class User {
         }
     }
 
-    // ID
+    
     public Long getId() {
         return id;
     }
@@ -59,7 +59,7 @@ public class User {
         this.id = id;
     }
 
-    // Full name
+    
     public String getFullName() {
         return fullName;
     }
@@ -68,7 +68,7 @@ public class User {
         this.fullName = fullName;
     }
 
-    // Email
+    
     public String getEmail() {
         return email;
     }
@@ -77,7 +77,7 @@ public class User {
         this.email = email;
     }
 
-    // Password
+    
     public String getPassword() {
         return password;
     }
@@ -86,7 +86,7 @@ public class User {
         this.password = password;
     }
 
-    // Role
+   
     public Role getRole() {
         return role;
     }
@@ -95,7 +95,7 @@ public class User {
         this.role = role;
     }
 
-    // Account status
+   
     public boolean isEnabled() {
         return enabled;
     }
@@ -104,7 +104,7 @@ public class User {
         this.enabled = enabled;
     }
 
-    // Creation date
+   
     public LocalDateTime getCreatedAt() {
         return createdAt;
     }

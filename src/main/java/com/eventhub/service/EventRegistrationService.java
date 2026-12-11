@@ -40,9 +40,7 @@ public class EventRegistrationService {
         this.ticketCategoryRepository = ticketCategoryRepository;
     }
 
-    // =====================================================
-    // 1. LOGGED-IN ATTENDEE REGISTRATION
-    // =====================================================
+   
 
     @Transactional
     public Long registerForEvent(Long eventId, User attendee) {
@@ -63,14 +61,14 @@ public class EventRegistrationService {
 
         validateOptionalPhone(attendeePhone);
 
-        // Lock event row to prevent overbooking
+        
         Event event = eventRepository.findByIdForUpdate(eventId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Event not found."));
 
         validateEventForRegistration(event);
 
-        // Check existing registration
+        
         EventRegistration registration = registrationRepository
                 .findByEvent_IdAndAttendee_Id(
                         eventId, attendee.getId())
@@ -84,11 +82,11 @@ public class EventRegistrationService {
                     "You have already registered for this event.");
         }
 
-        // Check available capacity & resolve ticket category
+      
         checkEventCapacity(eventId, event);
         TicketCategory category = resolveAndCheckTicketCategory(eventId, ticketCategoryId);
 
-        // Reactivate cancelled registration
+       
         if (registration != null) {
 
             registration.setStatus(RegistrationStatus.REGISTERED);
@@ -103,7 +101,7 @@ public class EventRegistrationService {
             return savedRegistration.getId();
         }
 
-        // Create new registration
+        
         EventRegistration newRegistration = new EventRegistration();
 
         newRegistration.setEvent(event);
@@ -122,9 +120,7 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 2. GUEST REGISTRATION
-    // =====================================================
+   
 
     @Transactional
     public GuestRegistrationResult registerGuestForEvent(
@@ -142,13 +138,13 @@ public class EventRegistrationService {
             String attendeePhone,
             Long ticketCategoryId) {
 
-        // Validate guest name
+        
         if (attendeeName == null || attendeeName.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "Name is required.");
         }
 
-        // Validate guest email
+        
         if (attendeeEmail == null || attendeeEmail.trim().isEmpty()) {
             throw new IllegalArgumentException(
                     "Email is required.");
@@ -173,14 +169,14 @@ public class EventRegistrationService {
 
         validateOptionalPhone(attendeePhone);
 
-        // Lock event row
+        
         Event event = eventRepository.findByIdForUpdate(eventId)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Event not found."));
 
         validateEventForRegistration(event);
 
-        // Check duplicate guest registration
+        
         boolean alreadyRegistered =
                 registrationRepository
                         .existsByEvent_IdAndAttendeeEmailIgnoreCaseAndStatus(
@@ -193,15 +189,14 @@ public class EventRegistrationService {
                     "This email is already registered for this event.");
         }
 
-        // Check capacity & ticket category
+        
         checkEventCapacity(eventId, event);
         TicketCategory category = resolveAndCheckTicketCategory(eventId, ticketCategoryId);
 
-        // Generate cancellation token
-        String cancellationToken =
-                generateGuestCancellationToken();
+        
+        String cancellationToken = generateGuestCancellationToken();
 
-        // Create guest registration
+        
         EventRegistration registration = new EventRegistration();
 
         registration.setEvent(event);
@@ -215,27 +210,25 @@ public class EventRegistrationService {
         registration.setTicketCategory(category);
         registration.setStatus(RegistrationStatus.REGISTERED);
 
-        // Store only token hash
+        
         registration.setGuestCancellationTokenHash(
                 hashGuestCancellationToken(cancellationToken));
 
-        // Token expires after 24 hours
+        
         registration.setGuestCancellationTokenExpiry(
                 LocalDateTime.now().plusHours(24));
 
         EventRegistration savedRegistration =
                 registrationRepository.save(registration);
 
-        // Return registration ID and original token
+        
         return new GuestRegistrationResult(
                 savedRegistration.getId(),
                 cancellationToken);
     }
 
 
-    // =====================================================
-    // 3. EVENT VALIDATION
-    // =====================================================
+   
 
     private void validateEventForRegistration(Event event) {
 
@@ -299,9 +292,7 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 4. EVENT CAPACITY VALIDATION
-    // =====================================================
+   
 
     private void checkEventCapacity(Long eventId, Event event) {
 
@@ -317,9 +308,7 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 5. CANCEL LOGGED-IN ATTENDEE REGISTRATION
-    // =====================================================
+    
 
     @Transactional
     public void cancelRegistration(
@@ -332,13 +321,12 @@ public class EventRegistrationService {
                         new IllegalArgumentException(
                                 "Registration not found."));
 
-        // Guest cannot use attendee cancellation endpoint
+        
         if (registration.getAttendee() == null) {
             throw new SecurityException(
                     "Guest registrations cannot be cancelled using this account endpoint.");
         }
 
-        // Verify ownership
         if (attendeeId == null
                 || !registration.getAttendee().getId()
                         .equals(attendeeId)) {
@@ -360,9 +348,6 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 6. VALIDATE GUEST CANCELLATION TOKEN
-    // =====================================================
 
     @Transactional(readOnly = true)
     public EventRegistration validateGuestCancellationToken(
@@ -419,10 +404,6 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 7. CANCEL GUEST REGISTRATION
-    // =====================================================
-
     @Transactional
     public void cancelGuestRegistration(
             Long registrationId,
@@ -442,10 +423,6 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 8. GENERATE SECURE RANDOM TOKEN
-    // =====================================================
-
     private String generateGuestCancellationToken() {
 
         byte[] tokenBytes = new byte[32];
@@ -457,10 +434,6 @@ public class EventRegistrationService {
         return HexFormat.of().formatHex(tokenBytes);
     }
 
-
-    // =====================================================
-    // 9. HASH CANCELLATION TOKEN
-    // =====================================================
 
     private String hashGuestCancellationToken(String token) {
 
@@ -483,10 +456,6 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 10. GET ATTENDEE REGISTRATIONS
-    // =====================================================
-
     @Transactional(readOnly = true)
     public List<EventRegistration> getMyRegistrations(
             Long attendeeId) {
@@ -496,10 +465,6 @@ public class EventRegistrationService {
                         attendeeId);
     }
 
-
-    // =====================================================
-    // 11. GET EVENT REGISTRATIONS FOR ORGANIZER
-    // =====================================================
 
     @Transactional(readOnly = true)
     public List<EventRegistration> getEventRegistrations(
@@ -548,9 +513,6 @@ public class EventRegistrationService {
     }
 
 
-    // =====================================================
-    // 12. GET REGISTRATION DETAILS FOR ORGANIZER
-    // =====================================================
 
     @Transactional(readOnly = true)
     public EventRegistration getRegistrationForOrganizer(

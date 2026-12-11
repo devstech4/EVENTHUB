@@ -30,20 +30,20 @@ public interface EventRegistrationRepository
 	
 	
 
-    // Find registration by event and logged-in attendee
+    
     Optional<EventRegistration> findByEvent_IdAndAttendee_Id(
             Long eventId,
             Long attendeeId
     );
 
-    // Check whether logged-in attendee is already registered
+    
     boolean existsByEvent_IdAndAttendee_IdAndStatus(
             Long eventId,
             Long attendeeId,
             RegistrationStatus status
     );
 
-    // Check whether guest email is already registered
+   
     boolean existsByEvent_IdAndAttendeeEmailIgnoreCaseAndStatus(
             Long eventId,
             String attendeeEmail,
@@ -64,33 +64,33 @@ public interface EventRegistrationRepository
             Long organizerId
     );
 
-    // Get all registrations of a logged-in attendee
+   
     List<EventRegistration> findByAttendee_IdOrderByRegisteredAtDesc(
             Long attendeeId
     );
 
-    // Get all registrations for an event
+    
     List<EventRegistration> findByEvent_IdOrderByRegisteredAtDesc(
             Long eventId
     );
 
-    // Find guest registration by email and event
+    
     Optional<EventRegistration> findByEvent_IdAndAttendeeEmailIgnoreCase(
             Long eventId,
             String attendeeEmail
     );
 
-    // Find guest registration using cancellation token hash
+   
     Optional<EventRegistration> findByGuestCancellationTokenHash(
             String guestCancellationTokenHash
     );
 
-    // Check whether a guest cancellation token exists
+    
     boolean existsByGuestCancellationTokenHash(
             String guestCancellationTokenHash
     );
 
-    // Delete answers or registrations by event if required
+    
     long countByEvent_Id(Long eventId);
     
 

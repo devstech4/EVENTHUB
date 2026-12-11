@@ -62,7 +62,7 @@ public void setSlug(String slug) {
 
     private LocalDateTime createdAt;
 
-    // Schedule, mode and contact details
+    
     @Column(length = 20)
     private String startTime;
 
@@ -78,14 +78,14 @@ public void setSlug(String slug) {
     @Column(length = 30)
     private String contactPhone;
 
-    // Registration window and status
+    
     private LocalDateTime registrationStartDate;
 
     private LocalDateTime registrationEndDate;
 
     private boolean registrationsClosed = false;
 
-    // Landing page information
+    
 
     @Column(length = 500)
     private String bannerImageUrl;

@@ -46,14 +46,14 @@ public class SecurityConfig {
 
             .authorizeHttpRequests(auth -> auth
 
-                // Allow internal JSP forwards, includes, and error dispatches
+                
                 .dispatcherTypeMatchers(
                     DispatcherType.FORWARD,
                     DispatcherType.ERROR,
                     DispatcherType.INCLUDE
                 ).permitAll()
 
-                // Static resources
+                
                 .requestMatchers(
                     "/css/**",
                     "/js/**",
@@ -62,7 +62,7 @@ public class SecurityConfig {
                     "/webjars/**"
                 ).permitAll()
 
-                // Public pages
+                
                 .requestMatchers(
                     "/",
                     "/login",
@@ -72,7 +72,7 @@ public class SecurityConfig {
                     "/access-denied"
                 ).permitAll()
 
-                // Public guest registration and landing pages
+                
                 .requestMatchers(
                     "/event/**",
                     "/events/*/registration-form",
@@ -81,32 +81,32 @@ public class SecurityConfig {
                     "/guest/**"
                 ).permitAll()
 
-                // Attendee-only routes
+                
                 .requestMatchers(
                     "/events/*/register",
                     "/attendee/**"
                 ).hasRole("ATTENDEE")
 
-                // Organizer-only routes
+                
                 .requestMatchers("/organization/**")
                     .hasRole("ORGANIZER")
 
-                // Admin-only routes
+                
                 .requestMatchers("/admin/**")
                     .hasRole("ADMIN")
 
-                // Common dashboard
+                
                 .requestMatchers("/dashboard")
                     .authenticated()
 
-                // Public event browsing
+                
                 .requestMatchers(
                     "/events",
                     "/events/*",
                     "/events/page/**"
                 ).permitAll()
 
-                // Everything else requires login
+                
                 .anyRequest().authenticated()
             )
 

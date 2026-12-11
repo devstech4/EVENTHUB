@@ -35,13 +35,13 @@ public class AuthController {
         this.userRepository = userRepository;
     }
 
-    // Show login page
+    
     @GetMapping("/login")
     public String login() {
         return "auth/login";
     }
 
-    // Show registration page
+    
     @GetMapping("/register")
     public String showRegisterPage(Model model) {
 
@@ -52,7 +52,7 @@ public class AuthController {
         return "auth/register";
     }
 
-    // Process registration
+    
     @PostMapping("/register")
     public String registerUser(
             @Valid @ModelAttribute("registerRequest") RegisterRequest request,
@@ -60,7 +60,7 @@ public class AuthController {
             Model model,
             RedirectAttributes redirectAttributes) {
 
-        // Check form validation errors
+        
         if (bindingResult.hasErrors()) {
             model.addAttribute("errorMessage",
                     "Please correct the registration details.");
@@ -69,7 +69,7 @@ public class AuthController {
 
         try {
 
-            // Register new user
+            
             userService.registerUser(request);
 
             redirectAttributes.addFlashAttribute(
@@ -90,11 +90,11 @@ public class AuthController {
         }
     }
 
-    // Redirect user to the correct dashboard
+    
     @GetMapping("/dashboard")
     public String dashboard(Authentication authentication) {
 
-        // Check login status
+        
         if (authentication == null
                 || !authentication.isAuthenticated()
                 || authentication instanceof AnonymousAuthenticationToken) {
@@ -102,7 +102,7 @@ public class AuthController {
             return "redirect:/login";
         }
 
-        // Find logged-in user
+        
         Optional<User> optionalUser =
                 userRepository.findByEmail(authentication.getName());
 
@@ -112,24 +112,24 @@ public class AuthController {
 
         User user = optionalUser.get();
 
-        // Check account status
+        
         if (!user.isEnabled()) {
             return "redirect:/login?error=true";
         }
 
         Role role = user.getRole();
 
-        // Admin dashboard
+        
         if (role == Role.ADMIN) {
             return "redirect:/admin/dashboard";
         }
 
-        // Organizer dashboard
+        
         if (role == Role.ORGANIZER) {
             return "redirect:/organization/dashboard";
         }
 
-        // Attendee dashboard
+        
         if (role == Role.ATTENDEE) {
             return "redirect:/attendee/dashboard";
         }

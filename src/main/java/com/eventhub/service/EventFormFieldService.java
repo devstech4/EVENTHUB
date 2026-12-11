@@ -27,7 +27,7 @@ public class EventFormFieldService {
         this.eventRepository = eventRepository;
     }
 
-    // Get all active form fields
+    
     @Transactional(readOnly = true)
     public List<EventFormField> getEventFields(Long eventId) {
 
@@ -35,7 +35,7 @@ public class EventFormFieldService {
                 .findByEvent_IdAndActiveTrueOrderByDisplayOrderAsc(eventId);
     }
 
-    // Add a new registration field
+    
     @Transactional
     public EventFormField addField(
             Long eventId,
@@ -55,7 +55,7 @@ public class EventFormFieldService {
         return fieldRepository.save(field);
     }
 
-    // Update an existing field
+   
     @Transactional
     public EventFormField updateField(
             Long eventId,
@@ -80,7 +80,7 @@ public class EventFormFieldService {
         return fieldRepository.save(field);
     }
 
-    // Delete a field
+    
     @Transactional
     public void deleteField(
             Long eventId,
@@ -101,7 +101,7 @@ public class EventFormFieldService {
         fieldRepository.delete(field);
     }
 
-    // Check that the event belongs to the logged-in organizer
+   
     private Event getOwnedEvent(Long eventId, Long organizerId) {
 
         Event event = eventRepository.findById(eventId)
@@ -116,7 +116,7 @@ public class EventFormFieldService {
         return event;
     }
 
-    // Copy DTO values into entity
+    
     private void copyRequest(
             EventFormField field,
             EventFormFieldRequest request) {
@@ -134,7 +134,7 @@ public class EventFormFieldService {
         field.setOptions(request.getOptions());
     }
 
-    // Validate dropdown, radio and checkbox options
+    
     private void validateOptions(EventFormFieldRequest request) {
 
         FormFieldType type = request.getFieldType();

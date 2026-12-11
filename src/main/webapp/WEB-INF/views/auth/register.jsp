@@ -31,14 +31,14 @@
                 Join the EventHub community
             </p>
 
-            <!-- Registration error message -->
+            
             <c:if test="${not empty errorMessage}">
                 <div class="alert alert-danger">
                     <c:out value="${errorMessage}"/>
                 </div>
             </c:if>
 
-            <!-- Spring validation errors -->
+            
             <c:set var="bindingResult"
                    value="${requestScope['org.springframework.validation.BindingResult.registerRequest']}"/>
 
@@ -64,17 +64,17 @@
                 </div>
             </c:if>
 
-            <!-- Registration form -->
+            
             <form action="${pageContext.request.contextPath}/register"
                   method="post"
                   id="registerForm">
 
-                <!-- CSRF Token -->
+                
                 <input type="hidden"
                        name="${_csrf.parameterName}"
                        value="${_csrf.token}">
 
-                <!-- Full Name -->
+                
                 <div class="mb-3">
 
                     <label class="form-label" for="fullName">
@@ -93,7 +93,7 @@
 
                 </div>
 
-                <!-- Email -->
+                
                 <div class="mb-3">
 
                     <label class="form-label" for="email">
@@ -112,7 +112,7 @@
 
                 </div>
 
-                <!-- Password -->
+                
                 <div class="mb-3">
 
                     <label class="form-label" for="password">
@@ -135,7 +135,7 @@
 
                 </div>
 
-                <!-- Account Type -->
+                
                 <div class="mb-3">
 
                     <label class="form-label" for="role">
@@ -163,7 +163,7 @@
 
                 </div>
 
-                <!-- Submit -->
+                
                 <button type="submit"
                         class="btn btn-primary w-100">
 

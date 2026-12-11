@@ -53,7 +53,7 @@
     </c:if>
 
     <div class="row g-4">
-        <!-- Left Column: Theme, Hero, Media & Publishing -->
+        
         <div class="col-lg-5">
             <div class="card shadow-sm border-0 rounded-3 mb-4">
                 <div class="card-header bg-dark text-white">
@@ -148,7 +148,7 @@
                 </div>
             </div>
 
-            <!-- Add Section Form -->
+            
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-primary text-white">
                     <h5 class="mb-0"><i class="bi bi-layout-text-window-reverse me-2"></i>Add Content Section</h5>
@@ -191,7 +191,7 @@
             </div>
         </div>
 
-        <!-- Right Column: Reorderable Sections -->
+        
         <div class="col-lg-7">
             <div class="card shadow-sm border-0 rounded-3">
                 <div class="card-header bg-white border-bottom d-flex justify-content-between align-items-center py-3">

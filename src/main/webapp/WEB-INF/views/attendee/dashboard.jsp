@@ -15,13 +15,13 @@
         <p>Welcome to EventHub! Discover and register for events.</p>
        
        
-       <!-- EXPLORE EVENTS -->
+       
 <a href="${pageContext.request.contextPath}/events"
    class="btn btn-primary">
     Explore Events
 </a>
 
-<!-- MY REGISTRATIONS -->
+
 <a href="${pageContext.request.contextPath}/attendee/my-registrations"
    class="btn btn-success">
     My Registrations

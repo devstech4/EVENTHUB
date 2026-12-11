@@ -54,13 +54,13 @@ public class OrganizationController {
         this.fileStorageService = fileStorageService;
     }
 
-    /** Displays the organization registration page. */
+    
     @GetMapping("/organization/register")
     public String showRegisterPage() {
         return "organization/organization-register";
     }
 
-    /** Processes organization registration including optional logo upload. */
+    
     @PostMapping("/organization/register")
     public String registerOrganization(
             @RequestParam String fullName,
@@ -114,7 +114,7 @@ public class OrganizationController {
         }
     }
 
-    /** Displays the organizer dashboard with stats, upcoming/past events, and recent registrations. */
+   
     @GetMapping("/organization/dashboard")
     public String showDashboard(
             Authentication authentication,

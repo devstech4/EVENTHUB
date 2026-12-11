@@ -31,32 +31,32 @@
                 Login to your EventHub account
             </p>
 
-            <!-- Registration success message -->
+            
             <c:if test="${not empty successMessage}">
                 <div class="alert alert-success">
                     <c:out value="${successMessage}"/>
                 </div>
             </c:if>
 
-            <!-- Login error message -->
+            
             <c:if test="${param.error != null}">
                 <div class="alert alert-danger">
                     Invalid email or password.
                 </div>
             </c:if>
 
-            <!-- Logout success message -->
+            
             <c:if test="${param.logout != null}">
                 <div class="alert alert-success">
                     You have logged out successfully.
                 </div>
             </c:if>
 
-            <!-- Login form -->
+            
             <form action="${pageContext.request.contextPath}/login"
                   method="post">
 
-                <!-- CSRF Token -->
+                
                 <input type="hidden"
                        name="${_csrf.parameterName}"
                        value="${_csrf.token}">

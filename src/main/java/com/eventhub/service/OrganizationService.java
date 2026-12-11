@@ -60,16 +60,16 @@ public class OrganizationService {
                     "Organization name is required.");
         }
 
-        // Normalize email
+        
         String normalizedEmail = email.trim().toLowerCase();
 
-        // Check duplicate email
+       
         if (userRepository.existsByEmail(normalizedEmail)) {
             throw new IllegalArgumentException(
                     "An account with this email already exists.");
         }
 
-        // Create User
+        
         User user = new User();
 
         user.setFullName(fullName.trim());
@@ -78,10 +78,10 @@ public class OrganizationService {
         user.setRole(Role.ORGANIZER);
         user.setEnabled(true);
 
-        // Save User first
+        
         User savedUser = userRepository.save(user);
 
-        // Create Organization profile
+        
         Organization organization = new Organization();
 
         organization.setOrganizationName(organizationName.trim());
@@ -95,7 +95,7 @@ public class OrganizationService {
         organization.setLogoUrl(logoUrl);
         organization.setUser(savedUser);
 
-        // Save Organization
+        
         organizationRepository.save(organization);
     }
 }

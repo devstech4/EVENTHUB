@@ -37,7 +37,7 @@ public class AdminController {
         this.dashboardStatisticsService = dashboardStatisticsService;
     }
 
-    // Admin dashboard with live statistics
+    
     @GetMapping("/admin/dashboard")
     public String showDashboard(Model model) {
 
@@ -60,7 +60,7 @@ public class AdminController {
         return "admin/dashboard";
     }
 
-    // View all users
+    
     @GetMapping("/admin/users")
     public String showUsers(Model model) {
 
@@ -70,7 +70,7 @@ public class AdminController {
         return "admin/users";
     }
 
-    // View all events
+    
     @GetMapping("/admin/events")
     public String showEvents(Model model) {
 
@@ -87,7 +87,7 @@ public class AdminController {
         return "admin/events";
     }
 
-    // View pending events
+    
     @GetMapping("/admin/pending-events")
     public String pendingEvents(Model model) {
 
@@ -99,7 +99,7 @@ public class AdminController {
         return "admin/pending-events";
     }
 
-    // Approve event
+    
     @PostMapping("/admin/approve-event/{eventId}")
     public String approveEvent(
             @PathVariable Long eventId,
@@ -125,7 +125,7 @@ public class AdminController {
         return "redirect:/admin/pending-events";
     }
 
-    // Reject event
+    
     @PostMapping("/admin/reject-event/{eventId}")
     public String rejectEvent(
             @PathVariable Long eventId,
@@ -151,7 +151,7 @@ public class AdminController {
         return "redirect:/admin/pending-events";
     }
 
-    // Deactivate user
+    
     @PostMapping("/admin/users/{userId}/deactivate")
     public String deactivateUser(
             @PathVariable Long userId,
@@ -195,7 +195,7 @@ public class AdminController {
         return "redirect:/admin/users";
     }
 
-    // Activate user
+    
     @PostMapping("/admin/users/{userId}/activate")
     public String activateUser(
             @PathVariable Long userId,

@@ -67,8 +67,7 @@ public class GuestEmailService {
         try {
             mailSender.send(message);
         } catch (Exception exception) {
-            // Registration is already committed.
-            // Do not pretend the registration failed because email failed.
+            
             System.err.println(
                     "Confirmation email could not be sent: "
                     + exception.getMessage());

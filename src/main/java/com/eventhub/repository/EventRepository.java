@@ -52,23 +52,23 @@ Optional<Event> findBySlugAndStatusAndLandingPagePublishedTrue(
 
 long countByStatus(EventStatus status);
 
-    // Get all events ordered by date
+   
     List<Event> findAllByOrderByEventDateAsc();
 
-    // Get events created by a particular organizer
+    
     List<Event> findByOrganizer_IdOrderByEventDateAsc(Long organizerId);
 
-    // Get events by approval status
+    
     List<Event> findByStatusOrderByEventDateAsc(EventStatus status);
 
-    // Lock an event during attendee registration
+    
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT e FROM Event e WHERE e.id = :eventId")
     Optional<Event> findByIdForUpdate(
             @Param("eventId") Long eventId
     );
 
-    // Search approved events by keyword, category and location
+    
     @Query("""
         SELECT e FROM Event e
         WHERE e.status = :status
@@ -94,7 +94,7 @@ long countByStatus(EventStatus status);
             Sort sort
     );
 
-    // Get distinct categories for the filter dropdown
+    
     @Query("""
         SELECT DISTINCT e.category
         FROM Event e

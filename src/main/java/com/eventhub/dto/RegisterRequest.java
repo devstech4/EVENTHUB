@@ -31,7 +31,7 @@ public class RegisterRequest {
     )
     private String role;
 
-    // Full name
+   
     public String getFullName() {
         return fullName;
     }
@@ -40,7 +40,7 @@ public class RegisterRequest {
         this.fullName = fullName;
     }
 
-    // Email
+    
     public String getEmail() {
         return email;
     }
@@ -49,7 +49,7 @@ public class RegisterRequest {
         this.email = email;
     }
 
-    // Password
+   
     public String getPassword() {
         return password;
     }
@@ -58,7 +58,7 @@ public class RegisterRequest {
         this.password = password;
     }
 
-    // Role
+   
     public String getRole() {
         return role;
     }

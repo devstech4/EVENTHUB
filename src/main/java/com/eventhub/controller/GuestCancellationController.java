@@ -22,7 +22,7 @@ public class GuestCancellationController {
         this.registrationService = registrationService;
     }
 
-    // Display cancellation confirmation page
+    
     @GetMapping("/guest/cancel-registration/{registrationId}")
     public String showCancellationPage(
             @PathVariable Long registrationId,
@@ -48,7 +48,7 @@ public class GuestCancellationController {
         }
     }
 
-    // Actually cancel registration
+    
     @PostMapping("/guest/cancel-registration/{registrationId}")
     public String cancelGuestRegistration(
             @PathVariable Long registrationId,

@@ -12,9 +12,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-/**
- * Stores uploaded images safely on local disk under the configured uploads directory.
- */
 @Service
 public class FileStorageService {
 
@@ -29,9 +26,7 @@ public class FileStorageService {
         this.uploadRoot = Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 
-    /**
-     * Saves an uploaded image file into a subdirectory and returns its public relative URL path.
-     */
+   
     public String saveImage(MultipartFile file, String subFolder) {
         if (file == null || file.isEmpty()) {
             return null;

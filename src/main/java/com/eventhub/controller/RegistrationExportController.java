@@ -58,7 +58,7 @@ public class RegistrationExportController {
             return;
         }
 
-        // Find logged-in organizer
+        
         User organizer = userRepository
                 .findByEmail(authentication.getName())
                 .orElse(null);
@@ -71,7 +71,7 @@ public class RegistrationExportController {
             return;
         }
 
-        // Find event
+        
         Event event = eventRepository.findById(eventId).orElse(null);
 
         if (event == null) {
@@ -82,7 +82,7 @@ public class RegistrationExportController {
             return;
         }
 
-        // Verify event ownership
+        
         if (event.getOrganizer() == null
                 || !event.getOrganizer().getId().equals(organizer.getId())) {
 
@@ -93,12 +93,12 @@ public class RegistrationExportController {
             return;
         }
 
-        // Fetch registrations
+        
         List<EventRegistration> registrations =
                 registrationRepository
                         .findByEvent_IdOrderByRegisteredAtDesc(eventId);
 
-        // Prepare CSV response
+        
         response.setContentType("text/csv; charset=UTF-8");
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
 
@@ -109,7 +109,7 @@ public class RegistrationExportController {
 
         StringBuilder csv = new StringBuilder();
 
-        // UTF-8 BOM for Excel
+        
         csv.append('\uFEFF');
 
         csv.append("Registration ID,")
@@ -126,19 +126,18 @@ public class RegistrationExportController {
             String participantName = "";
             String participantEmail = "";
 
-            // Registered user
+            
             if (registration.getAttendee() != null) {
 
                 User attendee = registration.getAttendee();
 
-                // IMPORTANT:
-                // This assumes User.java contains getName() and getEmail().
+                
                 participantName = attendee.getFullName();
                 participantEmail = attendee.getEmail();
 
             } else {
 
-                // Guest participant
+                
                 participantName = registration.getAttendeeName();
                 participantEmail = registration.getAttendeeEmail();
             }
@@ -176,7 +175,7 @@ public class RegistrationExportController {
         response.getOutputStream().flush();
     }
 
-    // Escape CSV values safely
+    
     private String escapeCsv(String value) {
 
         if (value == null) {

@@ -31,7 +31,7 @@ public class OrganizerStatisticsService {
 
         Map<String, Long> statistics = new LinkedHashMap<>();
 
-        // Event statistics
+        
         statistics.put(
                 "totalEvents",
                 eventRepository.countByOrganizer_Id(organizerId)
@@ -68,7 +68,7 @@ public class OrganizerStatisticsService {
                 )
         );
 
-        // Registration statistics
+        
         statistics.put(
                 "totalRegistrations",
                 registrationRepository.countByEvent_Organizer_Id(

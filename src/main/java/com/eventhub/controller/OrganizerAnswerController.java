@@ -48,7 +48,7 @@ public class OrganizerAnswerController {
                 .orElseThrow(() ->
                         new IllegalArgumentException("User not found"));
 
-        // Get the registration
+        
         EventRegistration registration =
                 registrationService.getRegistrationForOrganizer(
                         registrationId,

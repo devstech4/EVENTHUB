@@ -108,8 +108,11 @@ public void setSlug(String slug) {
     @Column(length = 200)
     private String heroHeading;
 
-    @Column(length = 2000)
+    @Column(length = 1000)
     private String highlights;
+
+    @Column(length = 1000)
+    private String rejectionReason;
 
     @Column(length = 1000)
     private String shortDescription;
@@ -356,5 +359,13 @@ public void setSlug(String slug) {
 
     public void setHighlights(String highlights) {
         this.highlights = highlights;
+    }
+
+    public String getRejectionReason() {
+        return rejectionReason;
+    }
+
+    public void setRejectionReason(String rejectionReason) {
+        this.rejectionReason = rejectionReason;
     }
 }

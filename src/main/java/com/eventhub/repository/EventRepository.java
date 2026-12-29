@@ -39,6 +39,23 @@ public interface EventRepository extends JpaRepository<Event, Long> {
     );
 
     List<Event> findTop6ByStatusOrderByEventDateAsc(EventStatus status);
+
+    List<Event> findTop5ByOrderByCreatedAtDesc();
+
+    @Query("""
+        SELECT e FROM Event e
+        WHERE (:status IS NULL OR e.status = :status)
+        AND (
+            :keyword IS NULL
+            OR LOWER(e.title) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(e.category) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(e.location) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        )
+        ORDER BY e.createdAt DESC
+        """)
+    List<Event> searchAdminEvents(
+            @Param("keyword") String keyword,
+            @Param("status") EventStatus status);
 	
 	
 	long countByStatus(RegistrationStatus status);

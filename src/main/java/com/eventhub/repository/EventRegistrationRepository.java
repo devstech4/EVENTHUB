@@ -64,6 +64,26 @@ public interface EventRegistrationRepository
             Long organizerId
     );
 
+    @Query("""
+        SELECT r FROM EventRegistration r
+        LEFT JOIN r.attendee a
+        LEFT JOIN r.event e
+        WHERE (:eventId IS NULL OR e.id = :eventId)
+        AND (:status IS NULL OR r.status = :status)
+        AND (
+            :keyword IS NULL
+            OR LOWER(COALESCE(a.fullName, r.attendeeName)) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(COALESCE(a.email, r.attendeeEmail)) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(COALESCE(r.registrationCode, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
+            OR LOWER(COALESCE(e.title, '')) LIKE LOWER(CONCAT('%', :keyword, '%'))
+        )
+        ORDER BY r.registeredAt DESC
+        """)
+    List<EventRegistration> searchAdminRegistrations(
+            @Param("keyword") String keyword,
+            @Param("eventId") Long eventId,
+            @Param("status") RegistrationStatus status);
+
    
     List<EventRegistration> findByAttendee_IdOrderByRegisteredAtDesc(
             Long attendeeId
